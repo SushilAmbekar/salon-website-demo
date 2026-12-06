@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salon Website Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA Elegant and warm: rose and gold, a stylist's appointment book */
+:root{color-scheme:light dark;--fd:"Playfair Display",Georgia,serif;--fb:"Nunito Sans",system-ui,sans-serif;
+--a:light-dark(#be185d,#f9a8d4);--a2:light-dark(#fbe8f1,#2e1424);--hi:#c9a227;--ink:light-dark(#2b1220,#eef0ec);
+--bg:light-dark(#fffdf9,#121412);--card:light-dark(#ffffff,#1b1e1b);--mut:light-dark(#5d625d,#a8ada8);--line:light-dark(#e4e2dc,#30342f);--ok:light-dark(#15803d,#4ade80);--on:light-dark(#fff,#111)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px);margin-bottom:14px}h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:14px}h3{font-size:19px}
+p{margin:0 0 10px;max-width:65ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+.demo{background:var(--ink);color:var(--bg);padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
+.demo nav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.demo button{background:transparent;color:inherit;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;min-height:40px}
+.demo button[aria-current=true]{background:var(--hi);color:#111;border-color:var(--hi);font-weight:700}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:14px max(5vw,16px);border-bottom:3px solid var(--a)}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px var(--fd);color:var(--a)}
+.logo i{min-width:34px;height:34px;padding:0 6px;border-radius:10px;background:var(--a);color:var(--on);display:grid;place-items:center;font-style:normal;font-size:16px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.lnk{background:none;border:0;color:var(--ink);font:600 16px var(--fb);padding:10px 12px;cursor:pointer;border-radius:8px}.lnk:hover{background:var(--a2)}
+.btn{background:var(--a);color:var(--on);border:0;border-radius:10px;padding:12px 20px;font:700 16px var(--fb);cursor:pointer;min-height:46px}
+.btn.alt{background:transparent;color:var(--a);border:2px solid var(--a)}.btn.sm{padding:8px 14px;min-height:40px;font-size:15px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:linear-gradient(var(--a2),var(--bg))}
+.hero .tl{font-weight:700;color:var(--a);margin-bottom:10px}.hero p.lead{font-size:18px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}.tags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.art{max-width:420px;width:100%;justify-self:center}.art svg{display:block;width:100%;height:auto;font-family:var(--fb)}
+.pop{opacity:0;animation:pop .5s ease forwards;animation-delay:calc(var(--d)*.15s + .2s)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ring{animation:ring 1.4s ease forwards;animation-delay:calc(var(--d)*.25s + .2s)}@keyframes ring{to{stroke-dashoffset:var(--o)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none;opacity:1}.ring{animation:none;stroke-dashoffset:var(--o)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.item{display:flex;flex-direction:column;gap:6px}.item .pr{font:700 22px var(--fd);color:var(--a);white-space:nowrap}.item .mt{color:var(--mut);font-size:15px}.item .row{margin-top:auto;padding-top:8px;justify-content:space-between}
+.av{width:52px;height:52px;border-radius:50%;background:var(--a2);color:var(--a);display:grid;place-items:center;font:700 18px var(--fd);margin-bottom:8px}
+.tint{background:var(--a);color:var(--on)}.tint h2,.tint p{color:var(--on)}
+blockquote{margin:0;font-size:18px}blockquote footer{font-size:15px;color:var(--mut);margin-top:6px}
+form,.stack{display:grid;gap:14px}label{display:grid;gap:4px;font-weight:600}
+input,select,textarea{font:16px var(--fb);padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:46px;width:100%}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;font:600 15px var(--fb);cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--a);color:var(--on);border-color:var(--a)}.chip:disabled{text-decoration:line-through;opacity:.45;cursor:not-allowed}
+.note{font-size:14px;color:var(--mut)}.msg{border-left:4px solid var(--ok);padding:12px 14px;background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:6px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:40px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 18px var(--fb);cursor:pointer}
+.qty b{min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:8px 0;border-bottom:1px solid var(--line)}.line span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.total{font:700 22px var(--fd)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.nw{white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px;margin:18px 0 24px}.kpi b{display:block;font:700 clamp(26px,3vw,34px) var(--fd);color:var(--a);white-space:nowrap}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:3.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center}
+.bar div{height:22px;background:var(--a2);border-radius:4px;overflow:hidden}.bar div i{display:block;height:100%;background:var(--a)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+td select{min-width:9.5em}
+.sent{color:var(--ok);font-weight:700}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(440px,92vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:rgb(0 0 0/.45)}
+.dlg{padding:22px;display:grid;gap:12px}.upi{background:#fff;color:#111;display:grid;place-items:center;padding:16px;border:2px dashed var(--line);border-radius:12px}
+footer.site{background:var(--ink);color:var(--bg);font-size:14px}footer.site p{max-width:none}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero,.split{grid-template-columns:1fr}.art{max-width:320px}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo website</b><span>for a fictional business · tap the views →</span>
+<nav aria-label="Demo views"><button data-v="site">Website</button><button data-v="book">Customer: book / order</button><button data-v="admin">Owner dashboard</button></nav></div>
+<header class="top"><div class="logo"><i id="mark"></i><span id="brand"></span></div>
+<nav aria-label="Site"><button class="lnk" data-go="items"></button><button class="lnk" data-go="why">Why us</button><button class="lnk" data-go="contact">Contact</button><button class="btn sm" data-v="book" id="cta2"></button></nav></header>
+
+<main>
+<section id="v-site">
+ <div class="band hero"><div><p class="tl" id="tagline"></p><h1 id="h1"></h1><p class="lead" id="lead"></p><div class="tags" id="tags"></div>
+  <div class="row"><button class="btn" data-v="book" id="cta"></button><a class="btn alt" href="#contact" style="text-decoration:none;display:inline-grid;place-items:center">WhatsApp us</a></div></div>
+  <div class="art"><svg viewBox="0 0 320 260" role="img" aria-label="Salon appointment book"><rect x="20" y="14" width="280" height="232" rx="10" fill="var(--card)" stroke="var(--hi)" stroke-width="2"/><line x1="160" y1="14" x2="160" y2="246" stroke="var(--hi)"/><g class="pop" style="--d:0"><text x="36" y="48" font-size="14" font-weight="700" fill="var(--a)">10:00</text><rect x="172" y="30" width="112" height="28" rx="6" fill="var(--a2)"/><text x="180" y="48" font-size="12" fill="var(--ink)">Haircut · Sentila</text><line x1="36" y1="58" x2="146" y2="58" stroke="var(--line)"/></g><g class="pop" style="--d:1"><text x="36" y="88" font-size="14" font-weight="700" fill="var(--a)">11:00</text><rect x="172" y="70" width="112" height="28" rx="6" fill="var(--a2)"/><text x="180" y="88" font-size="12" fill="var(--ink)">Balayage</text><line x1="36" y1="98" x2="146" y2="98" stroke="var(--line)"/></g><g class="pop" style="--d:2"><text x="36" y="128" font-size="14" font-weight="700" fill="var(--a)">13:00</text><rect x="172" y="110" width="112" height="28" rx="6" fill="var(--a2)"/><text x="180" y="128" font-size="12" fill="var(--ink)">Facial · Pooja</text><line x1="36" y1="138" x2="146" y2="138" stroke="var(--line)"/></g><g class="pop" style="--d:3"><text x="36" y="168" font-size="14" font-weight="700" fill="var(--a)">16:00</text><rect x="172" y="150" width="112" height="28" rx="6" fill="var(--a2)"/><text x="180" y="168" font-size="12" fill="var(--ink)">Beard · Rohit</text><line x1="36" y1="178" x2="146" y2="178" stroke="var(--line)"/></g><g class="pop" style="--d:4"><text x="36" y="208" font-size="14" font-weight="700" fill="var(--a)">18:00</text><rect x="172" y="190" width="112" height="28" rx="6" fill="var(--a2)"/><text x="180" y="208" font-size="12" fill="var(--ink)">Bridal trial</text><line x1="36" y1="218" x2="146" y2="218" stroke="var(--line)"/></g></svg></div></div>
+ <div class="band" id="items"><div class="wrap"><h2 id="items-h"></h2><div class="grid" id="item-grid"></div></div></div>
+ <div class="band" id="team-band" style="background:var(--a2)"><div class="wrap"><h2 id="team-h"></h2><div class="grid" id="team"></div></div></div>
+ <div class="band tint" id="why"><div class="wrap"><h2>Why customers choose us</h2><div class="grid" id="whys"></div></div></div>
+ <div class="band" id="report-band" hidden><div class="wrap split"><div><h2>Download your report</h2><p>Enter your booking ID and mobile number. Try the demo ID <b>ND-2041</b>.</p>
+  <form id="rep"><div class="two"><label>Booking ID<input id="rep-id" value="ND-2041" required></label><label>Mobile<input id="rep-ph" value="98XXXXXX10" required></label></div><button class="btn">View report</button></form></div><div id="rep-out"></div></div></div>
+ <div class="band"><div class="wrap"><h2>What customers say</h2><div class="grid" id="revs"></div></div></div>
+ <div class="band" id="contact" style="background:var(--a2)"><div class="wrap split"><div><h2>Visit or message us</h2><p>Shop 4, Sample Plaza, Main Road, Pune 411000 (fictional address)</p><p>Open Mon–Sat · <b>+91 90000 00000</b> (demo number)</p>
+  <div class="row"><button class="btn" data-v="book" id="cta3"></button></div></div>
+  <div class="card"><h3>Quick enquiry</h3><form id="enq" style="margin-top:12px"><label>Name<input id="q-n" required></label><label>Phone<input id="q-p" inputmode="tel" required></label><label>Message<textarea id="q-m" rows="2"></textarea></label><button class="btn">Send enquiry</button><p class="msg" id="q-ok" hidden role="status"></p></form></div></div></div>
+</section>
+
+<section id="v-book" hidden><div class="band"><div class="wrap split">
+ <div class="stack"><h2 id="book-h"></h2><div id="pick"></div>
+  <div><p style="font-weight:600;margin-bottom:6px" id="slot-l">Time</p><div class="chips" id="slots"></div></div>
+  <div class="chips" id="days"></div>
+  <div class="two"><label>Your name<input id="b-n" autocomplete="name"></label><label>Mobile<input id="b-p" inputmode="tel" autocomplete="tel"></label></div>
+  <label id="ex-l" hidden><span id="ex-t"></span><span id="ex-w"></span></label>
+ </div>
+ <aside class="card stack" style="position:sticky;top:16px"><h3>Summary</h3><div id="sum"></div><p class="note" id="paynote"></p><button class="btn" id="go">Continue</button><p class="note" id="err" role="alert"></p><div class="msg" id="done" hidden role="status"></div></aside>
+</div></div></section>
+
+<section id="v-admin" hidden><div class="band"><div class="wrap">
+ <div class="row" style="justify-content:space-between"><h2 style="margin:0">Owner dashboard</h2><button class="btn alt sm" id="reset">Reset demo data</button></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="stack"><div class="card"><h3 id="list-h"></h3><div class="scroll"><table><thead><tr><th>Customer</th><th id="col-i"></th><th>Time</th><th class="n">Amount</th><th>Status</th></tr></thead><tbody id="list"></tbody></table></div><p class="note">New bookings from the "Customer" view appear here instantly.</p></div>
+ <div class="grid"><div class="card"><h3 id="rev-h"></h3><div class="bars" id="bars" style="margin-top:12px"></div></div>
+ <div class="card"><h3 id="due-h"></h3><div id="dues"></div></div>
+ <div class="card"><h3>Website enquiries</h3><div id="enqs"></div></div></div></div>
+</div></div></section>
+</main>
+
+<dialog id="pay"><div class="dlg"><h3>Pay <span id="pay-amt"></span></h3><div class="upi"><svg width="140" height="140" viewBox="0 0 7 7" aria-label="Sample QR code"><path d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM4 4h1v1H4zM6 4h1v2H6zM4 6h2v1H4zM5 5h1v1H5z" fill="currentColor"/></svg><p class="note" style="margin:8px 0 0;text-align:center">Demo only: no real payment is taken.</p></div>
+<div class="row"><button class="btn" id="pay-ok">I've paid (simulate UPI)</button><button class="btn alt" id="pay-later"></button></div></div></dialog>
+
+<footer class="site band"><p>Demo built by Sushil Ambekar, Java Full Stack Developer · +91 93259 70133 · sushilambekar09@gmail.com · This is a sample site for a fictional business.</p></footer>
+<script type="application/json" id="cfg">{"title": "Salon Website Demo", "brand": "Aura Unisex Salon", "mark": "A", "tagline": "Hair · Skin · Nails · Bridal makeup · Unisex", "h1": "Your next look, booked in 30 seconds", "lead": "Choose a service, your favourite stylist and a time slot. No calls, no waiting at the counter.", "tags": ["Book online 24×7", "Choose your stylist", "Bridal packages", "UPI & cards"], "cta": "Book a slot", "art": "book", "items_h": "Services & prices", "item_word": "Service", "price_label": "From", "items": [["Haircut & styling (women)", "45 min", 600], ["Haircut & beard (men)", "30 min", 350], ["Global hair colour", "2 hrs", 2500], ["Balayage / highlights", "3 hrs", 4500], ["Hydra facial", "60 min", 2200], ["Bridal makeup", "Trial included", 15000]], "team_h": "Stylists", "team": [["Sentila", "Senior stylist · colour expert"], ["Rohit", "Men's grooming"], ["Pooja", "Skin & bridal"]], "why": [["Bookings while you sleep", "Clients book any time; you see the day's schedule in one place."], ["Fewer no-shows", "Automatic WhatsApp reminder a few hours before each appointment."], ["Show your work", "A gallery of your best looks that ranks for 'salon near me'."]], "reviews": [["Booked balayage with Sentila online, got a reminder, zero waiting.", "Ankita R."], ["Love that I can see prices before I go.", "Harsh V."]], "mode": "slots", "slots": ["10:00", "11:00", "12:00", "13:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00"], "extra": "Preferred stylist", "pay_note": "Pay at the salon, or pay a ₹200 deposit now to lock your slot.", "admin": {"k": ["Appointments today", "Clients this month", "Booked online", "Repeat clients"], "kv": ["23", "486", "61%", "72%"], "list_h": "Today's appointments", "status": ["Booked", "In chair", "Done", "No-show"], "due_h": "Clients due for a visit", "due_btn": "Send offer on WhatsApp", "dues": [["Shruti Patil", "Hair colour touch-up (6 weeks)", 0], ["Varun Mehta", "Haircut (4 weeks)", 0], ["Nisha Gupta", "Facial (5 weeks)", 0]]}, "rev_h": "Monthly revenue", "months": [["Jul", 342000], ["Aug", 361000], ["Sep", 349000], ["Oct", 412000], ["Nov", 438000], ["Dec", 167000]], "seed": [["Tanya Kapoor", "Balayage / highlights", "11:00", 4500, "In chair"], ["Arjun Rao", "Haircut & beard (men)", "12:00", 350, "Booked"], ["Isha Sen", "Hydra facial", "16:00", 2200, "Booked"]], "slug": "salon-website-demo"}</script>
+<script>
+{
+const C=JSON.parse(document.getElementById('cfg').textContent),$=id=>document.getElementById(id);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=s=>s.split(' ').filter(w=>/^[A-Z]/.test(w)&&w!=='Dr.').map(w=>w[0]).slice(0,2).join('');
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})};
+const KEY='demo-'+C.slug;
+const seed=()=>({list:C.seed.map(r=>({n:r[0],i:r[1],t:r[2],a:r[3],s:r[4]})),dues:C.admin.dues.map(d=>({n:d[0],w:d[1],d:d[2],sent:false})),enq:[{n:'Sample customer',p:'98XXXXXX33',m:'Do you have a slot on Sunday?',at:day(0)}],seq:2041});
+let st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!st||!st.list)st=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* site */
+document.title=C.title;$('mark').textContent=C.mark;$('brand').textContent=C.brand;
+['cta','cta2','cta3'].forEach(i=>$(i).textContent=C.cta);
+$('tagline').textContent=C.tagline;$('h1').textContent=C.h1;$('lead').textContent=C.lead;
+$('tags').innerHTML=C.tags.map(t=>`<span>${esc(t)}</span>`).join('');
+$('items-h').textContent=C.items_h;document.querySelector('[data-go=items]').textContent=C.items_h.split(' ')[0];
+const cart=C.mode==='cart';
+$('item-grid').innerHTML=C.items.map((it,k)=>`<div class="card item"><h3>${esc(it[0])}</h3><div class="mt">${esc(it[1])}</div><div class="row"><span class="pr">${C.price_label==='From'?'from ':''}${inr(it[2])}</span><button class="btn sm" data-pick="${k}">${cart?'Add':'Book'}</button></div></div>`).join('');
+if(C.team_h){$('team-h').textContent=C.team_h;$('team').innerHTML=C.team.map(t=>`<div class="card"><div class="av" aria-hidden="true">${esc(ini(t[0]))}</div><h3>${esc(t[0])}</h3><div class="note">${esc(t[1])}</div></div>`).join('')}else $('team-band').hidden=true;
+$('whys').innerHTML=C.why.map(w=>`<div><h3 style="margin-bottom:6px">${esc(w[0])}</h3><p>${esc(w[1])}</p></div>`).join('');
+$('revs').innerHTML=C.reviews.map(r=>`<div class="card"><blockquote>“${esc(r[0])}”<footer>${esc(r[1])} · Google review (sample)</footer></blockquote></div>`).join('');
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show('site');$(b.dataset.go).scrollIntoView({behavior:'smooth'})});
+$('enq').onsubmit=e=>{e.preventDefault();const n=$('q-n').value.trim();st.enq.unshift({n,p:$('q-p').value.trim(),m:$('q-m').value.trim()||'—',at:day(0)});save();
+ const m=$('q-ok');m.hidden=false;m.textContent=`Thanks ${n}! We'll call you back shortly. (Open "Owner dashboard" to see it arrive.)`;e.target.reset()};
+if(C.report){$('report-band').hidden=false;$('rep').onsubmit=e=>{e.preventDefault();
+ const rows=[['Haemoglobin','13.8 g/dL','13.0–17.0'],['WBC count','7,400 /µL','4,000–11,000'],['Platelets','2.6 lakh /µL','1.5–4.1 lakh'],['TSH','2.1 µIU/mL','0.4–4.0']];
+ $('rep-out').innerHTML=`<div class="card"><h3>Report · ${esc($('rep-id').value)}</h3><p class="note">Sample patient · collected ${day(-1)}</p><div class="scroll"><table><thead><tr><th>Test</th><th class="n">Result</th><th class="n">Normal range</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n"><b>${r[1]}</b></td><td class="n">${r[2]}</td></tr>`).join('')}</tbody></table></div><button class="btn sm" style="margin-top:12px" onclick="this.textContent='PDF downloaded (demo)'">Download PDF</button></div>`}}
+
+/* booking */
+let sel=0,qty=C.items.map(()=>0),slot=null,dd=0;
+$('book-h').textContent=cart?'Choose items':'Book in under a minute';$('slot-l').textContent=C.slot_label||'Time';$('paynote').textContent=C.pay_note;
+$('pay-later').textContent=C.mode==='slots'&&C.slot_label?'Pay at the front desk':'Pay later';
+const taken=new Set([1,4,7]);
+function drawPick(){
+ if(cart){$('pick').innerHTML=C.items.map((it,k)=>`<div class="line"><span><b>${esc(it[0])}</b><br><span class="note">${inr(it[2])}</span></span><span class="qty"><button aria-label="Remove one ${esc(it[0])}" data-q="${k}" data-d="-1">−</button><b>${qty[k]}</b><button aria-label="Add one ${esc(it[0])}" data-q="${k}" data-d="1">+</button></span></div>`).join('');
+  $('pick').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const k=+b.dataset.q;qty[k]=Math.max(0,qty[k]+ +b.dataset.d);drawPick();drawSum()})}
+ else{$('pick').innerHTML=`<p style="font-weight:600;margin-bottom:6px">${esc(C.item_word)}</p><div class="chips">${C.items.map((it,k)=>`<button class="chip" aria-pressed="${k===sel}" data-s="${k}">${esc(it[0])} · ${inr(it[2])}</button>`).join('')}</div>`;
+  $('pick').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sel=+b.dataset.s;drawPick();drawSum()})}}
+function drawSlots(){$('slots').innerHTML=C.slots.map((s,k)=>`<button class="chip" aria-pressed="${s===slot}" ${!C.slot_label&&taken.has(k)?'disabled':''} data-t="${esc(s)}">${esc(s)}</button>`).join('');
+ $('slots').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{slot=b.dataset.t;drawSlots();drawSum()});
+ if(!C.slot_label){$('days').innerHTML=[0,1,2,3].map(n=>`<button class="chip" aria-pressed="${n===dd}" data-dd="${n}">${n?day(n):'Today'}</button>`).join('');
+  $('days').querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{dd=+b.dataset.dd;drawSlots();drawSum()})}}
+if(C.extra){$('ex-l').hidden=false;$('ex-t').textContent=C.extra;
+ $('ex-w').innerHTML=C.team.length&&/stylist/i.test(C.extra)?`<select id="ex">${['Any stylist'].concat(C.team.map(t=>t[0])).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input id="ex">`}
+const total=()=>cart?C.items.reduce((s,it,k)=>s+it[2]*qty[k],0):C.items[sel][2];
+const what=()=>cart?C.items.map((it,k)=>qty[k]?`${it[0]}${qty[k]>1?' ×'+qty[k]:''}`:'').filter(Boolean).join(', '):C.items[sel][0];
+const when=()=>slot?(C.slot_label?slot:`${dd?day(dd):'Today'}, ${slot}`):'';
+function drawSum(){const lines=cart?C.items.map((it,k)=>qty[k]?`<div class="line"><span>${esc(it[0])} × ${qty[k]}</span><span>${inr(it[2]*qty[k])}</span></div>`:'').join(''):`<div class="line"><span>${esc(C.items[sel][0])}</span><span>${inr(C.items[sel][2])}</span></div>`;
+ $('sum').innerHTML=(lines||'<p class="note">Nothing added yet.</p>')+`<div class="line"><span>${esc(C.slot_label||'Time')}</span><span>${esc(when()||'—')}</span></div><div class="line total"><span>Total</span><span>${inr(total())}</span></div>`}
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const k=+b.dataset.pick;if(cart)qty[k]++;else sel=k;drawPick();drawSum();show('book')});
+$('go').onclick=()=>{const n=$('b-n').value.trim(),p=$('b-p').value.trim();let e='';
+ if(cart&&!total())e='Add at least one item.';else if(!slot)e=`Choose a ${(C.slot_label||'time').toLowerCase()}.`;else if(!n||!p)e='Enter your name and mobile number.';
+ $('err').textContent=e;if(e)return;$('pay-amt').textContent=inr(total());$('pay').showModal()};
+function finish(paid){$('pay').close();const n=$('b-n').value.trim(),id=(C.brand.match(/[A-Z]/g)||['D']).slice(0,2).join('')+'-'+(++st.seq);
+ st.list.unshift({n,i:what(),t:when(),a:total(),s:C.admin.status[0]});save();
+ const d=$('done');d.hidden=false;d.innerHTML=`<b>Confirmed! Booking ID ${esc(id)}</b><br>${esc(what())} · ${esc(when())}<br>${paid?'Paid '+inr(total())+' by UPI':'Pay later'} · SMS/WhatsApp confirmation sent to ${esc($('b-p').value)} (demo).<br>Open “Owner dashboard” to see it arrive.`;
+ qty=qty.map(()=>0);slot=null;drawPick();drawSlots();drawSum()}
+$('pay-ok').onclick=()=>finish(true);$('pay-later').onclick=()=>finish(false);
+
+/* admin */
+function drawAdmin(){$('kpis').innerHTML=C.admin.k.map((k,i)=>`<div class="card kpi"><b>${esc(C.admin.kv[i])}</b>${esc(k)}</div>`).join('');
+ $('list-h').textContent=C.admin.list_h;$('col-i').textContent=C.item_word;$('rev-h').textContent=C.rev_h;$('due-h').textContent=C.admin.due_h;
+ $('list').innerHTML=st.list.map((r,k)=>`<tr><td><b>${esc(r.n)}</b></td><td>${esc(r.i)}</td><td class="nw">${esc(r.t)}</td><td class="n">${r.a?inr(r.a):'—'}</td><td><select aria-label="Status for ${esc(r.n)}" data-k="${k}">${C.admin.status.map(s=>`<option ${s===r.s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('');
+ $('list').querySelectorAll('select').forEach(s=>s.onchange=()=>{st.list[+s.dataset.k].s=s.value;save()});
+ const mx=Math.max(...C.months.map(m=>m[1]));$('bars').innerHTML=C.months.map(m=>`<div class="bar"><span>${m[0]}</span><div><i style="width:${m[1]/mx*100}%"></i></div><span>${inr(m[1])}</span></div>`).join('');
+ $('dues').innerHTML=st.dues.map((d,k)=>`<div class="line"><span><b>${esc(d.n)}</b><br><span class="note">${esc(d.w)}${d.d?' · due '+day(d.d):''}</span></span><span>${d.sent?'<span class="sent">Sent ✓</span>':`<button class="btn sm" data-r="${k}">${esc(C.admin.due_btn)}</button>`}</span></div>`).join('');
+ $('dues').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{st.dues[+b.dataset.r].sent=true;save();drawAdmin()});
+ $('enqs').innerHTML=st.enq.map(q=>`<div class="line"><span><b>${esc(q.n)}</b> · ${esc(q.p)}<br><span class="note">${esc(q.m)}</span></span><span class="note">${esc(q.at)}</span></div>`).join('')}
+$('reset').onclick=()=>{st=seed();save();drawAdmin()};
+
+function show(v){['site','book','admin'].forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.demo [data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+ if(v==='admin')drawAdmin();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0)}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+drawPick();drawSlots();drawSum();show(['site','book','admin'].includes(location.hash.slice(1))?location.hash.slice(1):'site');
+}
+</script>
+</body>
+</html>
